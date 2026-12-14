@@ -1,0 +1,112 @@
+{
+  "meta": {
+    "title": "הפרויקטים שלי",
+    "updated": "2026-12-14",
+    "categories": [
+      "אתרים",
+      "וידאו",
+      "מיתוג והדפסה"
+    ]
+  },
+  "projects": [
+    {
+      "id": "zmanim-board",
+      "name": "לוח הזמנים של בית חב״ד מנילה",
+      "tagline": "השקופיות שמוצגות על המסך בבית חב״ד: זמני היום, תפילות, היום יום והקדשה.",
+      "url": "https://beitchabadmanila.github.io/zmanim-board/",
+      "linkLabel": "לאתר",
+      "status": "live",
+      "updated": "2026-12-14",
+      "category": "אתרים",
+      "icon": "monitor"
+    },
+    {
+      "id": "berachot",
+      "name": "מעקב מסכת ברכות",
+      "tagline": "מעקב לימוד 63 הדפים, יומן לימוד וסיכום מעוצב לכל דף.",
+      "url": "https://beitchabadmanila.github.io/berachot/",
+      "linkLabel": "לאתר",
+      "status": "live",
+      "updated": "2026-12-10",
+      "category": "אתרים",
+      "icon": "book"
+    },
+    {
+      "id": "meshvitzim",
+      "name": "משוויצים — הטיול לשוויץ",
+      "tagline": "האתר של הטיול בינואר 2027: פרטי הטיסה, המשלחת וספירה לאחור.",
+      "url": "https://meshvitzim-5787.pages.dev/",
+      "linkLabel": "לאתר",
+      "status": "live",
+      "updated": "2026-11",
+      "category": "אתרים",
+      "icon": "mountain"
+    },
+    {
+      "id": "hamelamed",
+      "name": "המלמד",
+      "tagline": "אתר לתוכן לילדים — סיפורים ושירים. הדמו מוכן ומחכה לחומרים אמיתיים.",
+      "url": null,
+      "linkLabel": null,
+      "status": "building",
+      "updated": "2026-11-17",
+      "category": "אתרים",
+      "icon": "headphones"
+    },
+    {
+      "id": "life-journey",
+      "name": "המסעות שלי",
+      "tagline": "מסלול החיים על המפה: באר שבע, ראשון לציון, 770, איסלה מוחרס ומנילה.",
+      "url": null,
+      "linkLabel": null,
+      "status": "building",
+      "updated": "2026-11-19",
+      "category": "אתרים",
+      "icon": "pin"
+    },
+    {
+      "id": "youtube-channel",
+      "name": "ערוץ מי יודע",
+      "tagline": "סרטוני ידע קצרים בעברית, ביוטיוב ובטיקטוק. 54 סרטונים באוויר.",
+      "url": "https://www.youtube.com/@MiYodea",
+      "linkLabel": "לערוץ",
+      "status": "live",
+      "updated": "2026-12-14",
+      "category": "וידאו",
+      "icon": "play"
+    },
+    {
+      "id": "long-video-tacoma",
+      "name": "הגשר שרקד — הסרטון הארוך",
+      "tagline": "הסרטון הארוך הראשון בערוץ, 6:23 על נפילת גשר טקומה.",
+      "url": "https://www.youtube.com/@MiYodea",
+      "linkLabel": "לערוץ",
+      "status": "live",
+      "updated": "2026-11-28",
+      "category": "וידאו",
+      "icon": "film"
+    },
+    {
+      "id": "heh-teves-video",
+      "name": "סרטון ה׳ טבת — דידן נצח",
+      "tagline": "סרטון אישי על חג הספרים, עם קריינות וכתוביות מסונכרנות.",
+      "url": null,
+      "linkLabel": null,
+      "status": "building",
+      "updated": "2026-12-14",
+      "category": "וידאו",
+      "icon": "flame"
+    },
+    {
+      "id": "judaica-branding",
+      "name": "חנות תשמישי קדושה — מיתוג",
+      "tagline": "לוגו לחנות יודאיקה במנילה, הדפסה על שקיות וכרטיסי ביקור. ארבע הצעות מחכות לבחירה.",
+      "url": null,
+      "linkLabel": null,
+      "status": "waiting",
+      "updated": "2026-11-29",
+      "category": "מיתוג והדפסה",
+      "icon": "star"
+    }
+  ]
+}
