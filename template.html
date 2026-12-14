@@ -108,6 +108,7 @@
     font-size:1.24rem;font-weight:700;line-height:1.3;margin:0;color:#18212c;
   }
   .card p{margin:0;color:var(--ink-soft);font-size:.94rem;line-height:1.65;font-weight:300}
+  .tag-short{display:none}
   .foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:8px}
   .date{font-size:.78rem;color:var(--muted);display:inline-flex;align-items:center;gap:6px}
   .date::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--line);display:block}
@@ -138,15 +139,46 @@
 
   @media (max-width:640px){
     header.hero{padding:46px 18px 4px}
-    .wrap{padding:0 18px}
+    .wrap{padding:0 16px}
     .lede{font-size:.96rem;line-height:1.7}
-    .grid{grid-template-columns:1fr;gap:14px}
-    .card{padding:19px 18px 16px;border-radius:16px}
-    .card h3{font-size:1.14rem}
-    section.cat{margin-top:32px}
+    /* טורים של אריחים ריבועיים */
+    .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+    .card{
+      aspect-ratio:1/1;padding:10px 10px 9px;border-radius:14px;gap:5px;
+      justify-content:flex-start;
+    }
+    .card::before{height:2px}
+    .card-top{gap:6px}
+    .ico{width:23px;height:23px}
+    .ico svg{width:12px;height:12px}
+    .pill{font-size:.62rem;padding:3px 7px;gap:4px}
+    .pill i{width:5px;height:5px}
+    .card h3{font-size:.86rem;line-height:1.22;letter-spacing:0}
+    .card p{font-size:.7rem;line-height:1.4}
+    .tag-full{display:none}
+    .tag-short{display:inline}
+    .foot{margin-top:auto;padding-top:4px;justify-content:center}
+    .card:has(.btn) .date{display:none}
+    .date{font-size:.6rem;gap:4px}
+    .date::before{width:4px;height:4px}
+    .btn{width:100%;justify-content:center;font-size:.7rem;padding:5px 7px;gap:5px}
+    .btn svg{width:10px;height:10px}
+    section.cat{margin-top:30px}
     footer{padding:22px 18px 0;margin-bottom:34px}
     .bh{top:12px;right:14px;font-size:13px}
     body::after{inset:7px;border-radius:6px}
+  }
+  @media (min-width:520px) and (max-width:640px){
+    .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  }
+  @media (max-width:359px){
+    .card{aspect-ratio:auto}
+    .card h3{font-size:.8rem}
+    .card p{font-size:.64rem;line-height:1.36}
+    .pill{font-size:.55rem;padding:2px 5px}
+    .btn{font-size:.66rem;padding:4px 6px}
+    .ico{width:21px;height:21px}
+    .ico svg{width:11px;height:11px}
   }
   @media (prefers-reduced-motion:reduce){
     .card{animation:none;transform:none;transition:none}
@@ -224,7 +256,10 @@
     c.appendChild(top);
 
     c.appendChild(el("h3", null, p.name));
-    c.appendChild(el("p", null, p.tagline || ""));
+    var tp = el("p");
+    tp.appendChild(el("span", "tag-short", p.taglineShort || p.tagline || ""));
+    tp.appendChild(el("span", "tag-full", p.tagline || ""));
+    c.appendChild(tp);
 
     var foot = el("div","foot");
     foot.appendChild(el("span","date", "עודכן " + fmtDate(p.updated)));
