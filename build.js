@@ -48,7 +48,7 @@ function card(p, i) {
   return `<article class="card" style="animation-delay:${delay}ms">
         <div class="card-top"><span class="ico">${ICONS[p.icon] || ICONS.book}</span><span class="pill ${st.cls}"><i></i>${st.label}</span></div>
         <h3>${esc(p.name)}</h3>
-        <p>${esc(p.tagline)}</p>
+        <p><span class="tag-short">${esc(p.taglineShort || p.tagline)}</span><span class="tag-full">${esc(p.tagline)}</span></p>
         <div class="foot"><span class="date">עודכן ${fmtDate(p.updated)}</span>${btn}</div>
       </article>`;
 }
