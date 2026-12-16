@@ -1,11 +1,12 @@
 {
   "meta": {
     "title": "הפרויקטים שלי",
-    "updated": "2026-12-14",
+    "updated": "2026-12-16",
     "categories": [
       "אתרים",
       "וידאו",
-      "מיתוג והדפסה"
+      "מיתוג והדפסה",
+      "דרייב"
     ]
   },
   "projects": [
@@ -116,6 +117,30 @@
       "updated": "2026-11-29",
       "category": "מיתוג והדפסה",
       "icon": "star"
+    },
+    {
+      "id": "drive-switzerland",
+      "name": "דרייב פרויקט שווייץ החדש",
+      "tagline": "הדרייב של פרויקט שווייץ החדש: הסרטון, החבילה וכל מה שייכנס לפרויקט.",
+      "taglineShort": "הסרטון, החבילה והחומרים של הפרויקט.",
+      "url": "https://drive.google.com/drive/folders/15b3qoadZeFISQYNX_bKmFv1CXy_FN6uR",
+      "linkLabel": "לדרייב",
+      "status": "live",
+      "updated": "2026-12-16",
+      "category": "דרייב",
+      "icon": "folder"
+    },
+    {
+      "id": "drive-miyodea",
+      "name": "דרייב מי יודע",
+      "tagline": "ארכיון הסרטונים של הערוץ, כל סרטון בשם ובתאריך שלו.",
+      "taglineShort": "ארכיון הסרטונים של הערוץ, לפי תאריך ושם.",
+      "url": "https://drive.google.com/drive/folders/13qROwZMLYsbBU9AB015QquKqaRc406mk",
+      "linkLabel": "לדרייב",
+      "status": "live",
+      "updated": "2026-12-16",
+      "category": "דרייב",
+      "icon": "folder"
     }
   ]
 }
