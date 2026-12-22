@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "הפרויקטים שלי",
-    "updated": "2026-12-16",
+    "updated": "2026-12-22",
     "categories": [
       "אתרים",
       "וידאו",
@@ -63,10 +63,10 @@
       "name": "המסעות שלי",
       "tagline": "מסלול החיים על המפה: באר שבע, ראשון לציון, 770, איסלה מוחרס ומנילה.",
       "taglineShort": "המסלול על המפה: באר שבע, 770 ומנילה.",
-      "url": null,
-      "linkLabel": null,
-      "status": "building",
-      "updated": "2026-11-19",
+      "url": "https://beitchabadmanila.github.io/masaot/",
+      "linkLabel": "לאתר",
+      "status": "live",
+      "updated": "2026-12-22",
       "category": "אתרים",
       "icon": "pin"
     },
