@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>הפרויקטים שלי</title>
+<meta name="description" content="כל האתרים והפרויקטים שנבנו — במקום אחד, עם קישור לכל אחד ומצב נוכחי.">
+<meta name="theme-color" content="#fbf6ea">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23fdfaf1'/><path d='M16 6.5l7.2 9.5L16 25.5 8.8 16z' fill='%23c9a227'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700;900&family=Heebo:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1b2430;
+    --ink-soft:#5a6270;
+    --muted:#8d8676;
+    --gold:#c9a227;
+    --gold-l:#e6c26a;
+    --card:#fffdf8;
+    --line:rgba(201,162,39,.24);
+    --line-soft:rgba(201,162,39,.14);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Heebo","Segoe UI",system-ui,-apple-system,sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(900px 420px at 50% -8%, #fff8e4 0%, rgba(255,248,228,0) 70%),
+      linear-gradient(180deg,#fdfaf1 0%, #f7efdc 100%);
+    background-attachment:fixed;
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+  body::after{content:"";position:fixed;inset:11px;border:1px solid rgba(201,162,39,.3);border-radius:8px;pointer-events:none;z-index:5}
+  .bh{
+    position:absolute;top:16px;right:22px;
+    font-family:"Frank Ruhl Libre",Georgia,serif;
+    font-size:15px;color:var(--gold);letter-spacing:1px;opacity:.85;
+    user-select:none;
+  }
+  .wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+
+  header.hero{padding:62px 28px 6px;text-align:center;max-width:1120px;margin:0 auto}
+  h1{
+    font-family:"Frank Ruhl Libre",Georgia,serif;
+    font-size:clamp(2.15rem,5vw,3.35rem);
+    font-weight:700;letter-spacing:-.5px;line-height:1.15;
+    margin:0;color:#18212c;
+  }
+  .rule{display:flex;align-items:center;justify-content:center;gap:10px;margin:16px auto 18px;max-width:240px}
+  .rule::before,.rule::after{content:"";height:1px;flex:1}
+  .rule::before{background:linear-gradient(90deg,rgba(230,194,106,0),var(--gold-l))}
+  .rule::after{background:linear-gradient(90deg,var(--gold-l),rgba(230,194,106,0))}
+  .rule i{width:7px;height:7px;transform:rotate(45deg);background:var(--gold-l);box-shadow:0 0 0 4px rgba(230,194,106,.16);display:block}
+  .lede{max-width:600px;margin:0 auto;color:var(--ink-soft);font-size:1.03rem;line-height:1.75;font-weight:300}
+
+  .stats{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:26px auto 0}
+  .stat{
+    display:inline-flex;align-items:center;gap:7px;
+    background:rgba(255,253,248,.8);border:1px solid var(--line-soft);
+    border-radius:999px;padding:6px 13px;font-size:.8rem;color:var(--ink-soft);
+  }
+  .stat b{color:var(--ink);font-weight:600}
+  .stat i{width:6px;height:6px;border-radius:50%;display:block}
+  .stat.live i{background:#3f8a55}
+  .stat.building i{background:#d09a2a}
+  .stat.waiting i{background:#c06a45}
+
+  section.cat{margin-top:40px}
+  .sec{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+  .sec h2{
+    font-family:"Frank Ruhl Libre",Georgia,serif;
+    font-size:1.02rem;font-weight:500;letter-spacing:.05em;
+    color:#8a6d1e;margin:0;white-space:nowrap;
+  }
+  .sec .line{flex:1;height:1px;background:linear-gradient(90deg,var(--line),rgba(201,162,39,0))}
+  .sec .count{font-size:.78rem;color:var(--muted);white-space:nowrap}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+
+  .card{
+    position:relative;display:flex;flex-direction:column;gap:11px;
+    background:var(--card);border:1px solid var(--line);border-radius:18px;
+    padding:22px 22px 18px;overflow:hidden;
+    box-shadow:0 1px 2px rgba(120,90,20,.04),0 12px 26px -20px rgba(120,90,20,.4);
+    transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+    transform:translateY(7px);
+    animation:rise .4s ease both;
+  }
+  @keyframes rise{from{transform:translateY(7px)}to{transform:translateY(0)}}
+  .card::before{
+    content:"";position:absolute;inset:0 0 auto 0;height:3px;
+    background:linear-gradient(90deg,var(--gold-l),var(--gold),var(--gold-l));
+  }
+  .card:hover{transform:translateY(-3px);border-color:rgba(201,162,39,.5);
+    box-shadow:0 20px 36px -24px rgba(120,90,20,.55)}
+  .card:hover h3{color:#7a5f12}
+  .card h3{transition:color .18s ease}
+  .card-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .ico{width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:50%;
+    background:radial-gradient(circle at 50% 30%,rgba(240,214,150,.45),rgba(240,214,150,.16));
+    border:1px solid rgba(201,162,39,.28);color:#b08d1c}
+  .ico svg{width:17px;height:17px;display:block}
+  .card h3{
+    font-family:"Frank Ruhl Libre",Georgia,serif;
+    font-size:1.24rem;font-weight:700;line-height:1.3;margin:0;color:#18212c;
+  }
+  .card p{margin:0;color:var(--ink-soft);font-size:.94rem;line-height:1.65;font-weight:300}
+  .tag-short{display:none}
+  .foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:8px}
+  .date{font-size:.78rem;color:var(--muted);display:inline-flex;align-items:center;gap:6px}
+  .date::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--line);display:block}
+  .btn{
+    display:inline-flex;align-items:center;gap:6px;text-decoration:none;
+    background:linear-gradient(180deg,#eccd82,#c9a227);color:#2a2010;
+    font-weight:600;font-size:.86rem;padding:8px 17px;border-radius:999px;
+    box-shadow:0 8px 16px -10px rgba(180,140,30,.9);
+    transition:filter .15s ease,transform .15s ease;
+  }
+  .btn:hover{filter:brightness(1.06);transform:translateY(-1px)}
+  .btn svg{width:12px;height:12px;flex:none}
+
+  .pill{
+    display:inline-flex;align-items:center;gap:6px;flex:none;
+    font-size:.73rem;font-weight:600;padding:4px 10px;border-radius:999px;white-space:nowrap;
+  }
+  .pill i{width:6px;height:6px;border-radius:50%;background:currentColor;display:block}
+  .pill.live{color:#2f6b3d;background:#e9f4ea}
+  .pill.building{color:#8a5a12;background:#fbf0d6}
+  .pill.waiting{color:#a04a2c;background:#fbe9e0}
+
+  footer{
+    max-width:1120px;margin:60px auto 44px;padding:26px 28px 0;
+    border-top:1px solid var(--line-soft);text-align:center;color:var(--muted);font-size:.8rem;
+  }
+  footer .yechi{font-family:"Frank Ruhl Libre",Georgia,serif;color:#9a7b28;font-size:.95rem;margin-bottom:8px}
+
+  @media (max-width:640px){
+    header.hero{padding:46px 18px 4px}
+    .wrap{padding:0 16px}
+    .lede{font-size:.96rem;line-height:1.7}
+    /* טורים של אריחים ריבועיים */
+    .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+    .card{
+      aspect-ratio:1/1;padding:10px 10px 9px;border-radius:14px;gap:5px;
+      justify-content:flex-start;
+    }
+    .card::before{height:2px}
+    .card-top{gap:6px}
+    .ico{width:23px;height:23px}
+    .ico svg{width:12px;height:12px}
+    .pill{font-size:.62rem;padding:3px 7px;gap:4px}
+    .pill i{width:5px;height:5px}
+    .card h3{font-size:.86rem;line-height:1.22;letter-spacing:0}
+    .card p{font-size:.7rem;line-height:1.4}
+    .tag-full{display:none}
+    .tag-short{display:inline}
+    .foot{margin-top:auto;padding-top:4px;justify-content:center}
+    .card:has(.btn) .date{display:none}
+    .date{font-size:.6rem;gap:4px}
+    .date::before{width:4px;height:4px}
+    .btn{width:100%;justify-content:center;font-size:.7rem;padding:5px 7px;gap:5px}
+    .btn svg{width:10px;height:10px}
+    section.cat{margin-top:30px}
+    footer{padding:22px 18px 0;margin-bottom:34px}
+    .bh{top:12px;right:14px;font-size:13px}
+    body::after{inset:7px;border-radius:6px}
+  }
+  @media (min-width:520px) and (max-width:640px){
+    .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  }
+  @media (max-width:359px){
+    .card{aspect-ratio:auto}
+    .card h3{font-size:.8rem}
+    .card p{font-size:.64rem;line-height:1.36}
+    .pill{font-size:.55rem;padding:2px 5px}
+    .btn{font-size:.66rem;padding:4px 6px}
+    .ico{width:21px;height:21px}
+    .ico svg{width:11px;height:11px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .card{animation:none;transform:none;transition:none}
+    .btn,.card:hover{transform:none}
+  }
+</style>
+</head>
+<body>
+<div class="bh">ב״ה</div>
+
+<header class="hero">
+  <h1>הפרויקטים שלי</h1>
+  <div class="rule"><i></i></div>
+  <p class="lede">כל מה שנבנה עד היום — אתרים, סרטונים ומיתוג — במקום אחד, עם קישור ישיר לכל אחד ומצב נוכחי.</p>
+  <div class="stats" id="stats"><span class="stat live"><i></i><b>8</b>באוויר</span><span class="stat building"><i></i><b>2</b>בבנייה</span><span class="stat waiting"><i></i><b>1</b>מחכה לך</span></div>
+</header>
+
+<main class="wrap" id="board"><section class="cat">
+    <div class="sec"><h2>אתרים</h2><div class="line"></div><span class="count">5 פרויקטים</span></div>
+    <div class="grid">
+      <article class="card" style="animation-delay:0ms">
+        <div class="card-top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8.5 20h7M12 16v4"/></svg></span><span class="pill live"><i></i>באוויר</span></div>
+        <h3>לוח הזמנים של בית חב״ד מנילה</h3>
+        <p><span class="tag-short">זמני היום והתפילות על המסך בבית חב״ד.</span><span class="tag-full">השקופיות שמוצגות על המסך בבית חב״ד: זמני היום, תפילות, היום יום והקדשה.</span></p>
+        <div class="foot"><span class="date">עודכן 14.12.2026</span><a class="btn" href="https://beitchabadmanila.github.io/zmanim-board/" target="_blank" rel="noopener">לאתר<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 5l-7 7 7 7"/></svg></a></div>
+      </article>
+      <article class="card" style="animation-delay:30ms">
+        <div class="card-top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H11v17H6.5A2.5 2.5 0 0 0 4 22z"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H13v17h4.5A2.5 2.5 0 0 1 20 22z"/></svg></span><span class="pill live"><i></i>באוויר</span></div>
+        <h3>מעקב מסכת ברכות</h3>
+        <p><span class="tag-short">מעקב 63 הדפים, יומן לימוד וסיכום לכל דף.</span><span class="tag-full">מעקב לימוד 63 הדפים, יומן לימוד וסיכום מעוצב לכל דף.</span></p>
+        <div class="foot"><span class="date">עודכן 10.12.2026</span><a class="btn" href="https://beitchabadmanila.github.io/berachot/" target="_blank" rel="noopener">לאתר<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 5l-7 7 7 7"/></svg></a></div>
+      </article>
+      <article class="card" style="animation-delay:60ms">
+        <div class="card-top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 19.5l6.2-11 4.1 7.2 2.9-4.2 5.8 8z"/><circle cx="17.2" cy="5.6" r="1.6"/></svg></span><span class="pill live"><i></i>באוויר</span></div>
+        <h3>משוויצים — הטיול לשוויץ</h3>
+        <p><span class="tag-short">ינואר 2027: טיסה, משלחת וספירה לאחור.</span><span class="tag-full">האתר של הטיול בינואר 2027: פרטי הטיסה, המשלחת וספירה לאחור.</span></p>
+        <div class="foot"><span class="date">עודכן נובמבר 2026</span><a class="btn" href="https://meshvitzim-5787.pages.dev/" target="_blank" rel="noopener">לאתר<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 5l-7 7 7 7"/></svg></a></div>
+      </article>
+      <article class="card" style="animation-delay:90ms">
+        <div class="card-top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="2.5" y="14" width="4.5" height="6.5" rx="2"/><rect x="17" y="14" width="4.5" height="6.5" rx="2"/></svg></span><span class="pill building"><i></i>בבנייה</span></div>
+        <h3>המלמד</h3>
+        <p><span class="tag-short">סיפורים ושירים לילדים. הדמו מוכן.</span><span class="tag-full">אתר לתוכן לילדים — סיפורים ושירים. הדמו מוכן ומחכה לחומרים אמיתיים.</span></p>
+        <div class="foot"><span class="date">עודכן 17.11.2026</span></div>
+      </article>
+      <article class="card" style="animation-delay:120ms">
+        <div class="card-top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span><span class="pill live"><i></i>באוויר</span></div>
+        <h3>המסעות שלי</h3>
+        <p><span class="tag-short">המסלול על המפה: באר שבע, 770 ומנילה.</span><span class="tag-full">מסלול החיים על המפה: באר שבע, ראשון לציון, 770, איסלה מוחרס ומנילה.</span></p>
+        <div class="foot"><span class="date">עודכן 22.12.2026</span><a class="btn" href="https://beitchabadmanila.github.io/masaot/" target="_blank" rel="noopener">לאתר<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 5l-7 7 7 7"/></svg></a></div>
+      </article>
+    </div>
+  </section>
+  <section class="cat">
+    <div class="sec"><h2>וידאו</h2><div class="line"></div><span class="count">3 פרויקטים</span></div>
+    <div class="grid">
+      <article class="card" style="animation-delay:150ms">
+        <div class="card-top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="M10.3 8.6l5.6 3.4-5.6 3.4z"/></svg></span><span class="pill live"><i></i>באוויר</span></div>
+        <h3>ערוץ מי יודע</h3>
+        <p><span class="tag-short">סרטוני ידע קצרים בעברית. 54 סרטונים.</span><span class="tag-full">סרטוני ידע קצרים בעברית, ביוטיוב ובטיקטוק. 54 סרטונים באוויר.</span></p>
+        <div class="foot"><span class="date">עודכן 14.12.2026</span><a class="btn" href="https://www.youtube.com/@MiYodea" target="_blank" rel="noopener">לערוץ<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 5l-7 7 7 7"/></svg></a></div>
+      </article>
+      <article class="card" style="animation-delay:180ms">
+        <div class="card-top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7.6 5v14M16.4 5v14M3 9.6h4.6M3 14.4h4.6M16.4 9.6H21M16.4 14.4H21"/></svg></span><span class="pill live"><i></i>באוויר</span></div>
+        <h3>הגשר שרקד — הסרטון הארוך</h3>
+        <p><span class="tag-short">6:23 על נפילת גשר טקומה.</span><span class="tag-full">הסרטון הארוך הראשון בערוץ, 6:23 על נפילת גשר טקומה.</span></p>
+        <div class="foot"><span class="date">עודכן 28.11.2026</span><a class="btn" href="https://www.youtube.com/@MiYodea" target="_blank" rel="noopener">לערוץ<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 5l-7 7 7 7"/></svg></a></div>
+      </article>
+      <article class="card" style="animation-delay:210ms">
+        <div class="card-top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8c3.2 3.4 4.6 6 4.6 8.6a4.6 4.6 0 0 1-9.2 0c0-1.5.5-2.9 1.5-4.3"/><path d="M8.6 21h6.8"/></svg></span><span class="pill building"><i></i>בבנייה</span></div>
+        <h3>סרטון ה׳ טבת — דידן נצח</h3>
+        <p><span class="tag-short">סרטון אישי על חג הספרים, עם קריינות.</span><span class="tag-full">סרטון אישי על חג הספרים, עם קריינות וכתוביות מסונכרנות.</span></p>
+        <div class="foot"><span class="date">עודכן 14.12.2026</span></div>
+      </article>
+    </div>
+  </section>
+  <section class="cat">
+    <div class="sec"><h2>מיתוג והדפסה</h2><div class="line"></div><span class="count">1 פרויקטים</span></div>
+    <div class="grid">
+      <article class="card" style="animation-delay:240ms">
+        <div class="card-top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l6.4 11H5.6z"/><path d="M12 20.8l-6.4-11h12.8z"/></svg></span><span class="pill waiting"><i></i>מחכה לך</span></div>
+        <h3>חנות תשמישי קדושה — מיתוג</h3>
+        <p><span class="tag-short">לוגו ומיתוג לחנות יודאיקה במנילה.</span><span class="tag-full">לוגו לחנות יודאיקה במנילה, הדפסה על שקיות וכרטיסי ביקור. ארבע הצעות מחכות לבחירה.</span></p>
+        <div class="foot"><span class="date">עודכן 29.11.2026</span></div>
+      </article>
+    </div>
+  </section>
+  <section class="cat">
+    <div class="sec"><h2>דרייב</h2><div class="line"></div><span class="count">2 פרויקטים</span></div>
+    <div class="grid">
+      <article class="card" style="animation-delay:240ms">
+        <div class="card-top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5h3.2c.7 0 1.3.3 1.8.8l1 1.2h7A2.5 2.5 0 0 1 21 9.5v7A2.5 2.5 0 0 1 18.5 19h-13A2.5 2.5 0 0 1 3 16.5z"/></svg></span><span class="pill live"><i></i>באוויר</span></div>
+        <h3>דרייב פרויקט שווייץ החדש</h3>
+        <p><span class="tag-short">הסרטון, החבילה והחומרים של הפרויקט.</span><span class="tag-full">הדרייב של פרויקט שווייץ החדש: הסרטון, החבילה וכל מה שייכנס לפרויקט.</span></p>
+        <div class="foot"><span class="date">עודכן 16.12.2026</span><a class="btn" href="https://drive.google.com/drive/folders/15b3qoadZeFISQYNX_bKmFv1CXy_FN6uR" target="_blank" rel="noopener">לדרייב<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 5l-7 7 7 7"/></svg></a></div>
+      </article>
+      <article class="card" style="animation-delay:240ms">
+        <div class="card-top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5h3.2c.7 0 1.3.3 1.8.8l1 1.2h7A2.5 2.5 0 0 1 21 9.5v7A2.5 2.5 0 0 1 18.5 19h-13A2.5 2.5 0 0 1 3 16.5z"/></svg></span><span class="pill live"><i></i>באוויר</span></div>
+        <h3>דרייב מי יודע</h3>
+        <p><span class="tag-short">ארכיון הסרטונים של הערוץ, לפי תאריך ושם.</span><span class="tag-full">ארכיון הסרטונים של הערוץ, כל סרטון בשם ובתאריך שלו.</span></p>
+        <div class="foot"><span class="date">עודכן 16.12.2026</span><a class="btn" href="https://drive.google.com/drive/folders/13qROwZMLYsbBU9AB015QquKqaRc406mk" target="_blank" rel="noopener">לדרייב<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 5l-7 7 7 7"/></svg></a></div>
+      </article>
+    </div>
+  </section></main>
+
+<footer>
+  <div class="yechi">יחי אדוננו מורנו ורבינו מלך המשיח לעולם ועד</div>
+  <div id="updated-line">עודכן לאחרונה: 22.12.2026</div>
+</footer>
+
+<script id="fallback-data" type="application/json">{"meta":{"title":"הפרויקטים שלי","updated":"2026-12-22","categories":["אתרים","וידאו","מיתוג והדפסה","דרייב"]},"projects":[{"id":"zmanim-board","name":"לוח הזמנים של בית חב״ד מנילה","tagline":"השקופיות שמוצגות על המסך בבית חב״ד: זמני היום, תפילות, היום יום והקדשה.","taglineShort":"זמני היום והתפילות על המסך בבית חב״ד.","url":"https://beitchabadmanila.github.io/zmanim-board/","linkLabel":"לאתר","status":"live","updated":"2026-12-14","category":"אתרים","icon":"monitor"},{"id":"berachot","name":"מעקב מסכת ברכות","tagline":"מעקב לימוד 63 הדפים, יומן לימוד וסיכום מעוצב לכל דף.","taglineShort":"מעקב 63 הדפים, יומן לימוד וסיכום לכל דף.","url":"https://beitchabadmanila.github.io/berachot/","linkLabel":"לאתר","status":"live","updated":"2026-12-10","category":"אתרים","icon":"book"},{"id":"meshvitzim","name":"משוויצים — הטיול לשוויץ","tagline":"האתר של הטיול בינואר 2027: פרטי הטיסה, המשלחת וספירה לאחור.","taglineShort":"ינואר 2027: טיסה, משלחת וספירה לאחור.","url":"https://meshvitzim-5787.pages.dev/","linkLabel":"לאתר","status":"live","updated":"2026-11","category":"אתרים","icon":"mountain"},{"id":"hamelamed","name":"המלמד","tagline":"אתר לתוכן לילדים — סיפורים ושירים. הדמו מוכן ומחכה לחומרים אמיתיים.","taglineShort":"סיפורים ושירים לילדים. הדמו מוכן.","url":null,"linkLabel":null,"status":"building","updated":"2026-11-17","category":"אתרים","icon":"headphones"},{"id":"life-journey","name":"המסעות שלי","tagline":"מסלול החיים על המפה: באר שבע, ראשון לציון, 770, איסלה מוחרס ומנילה.","taglineShort":"המסלול על המפה: באר שבע, 770 ומנילה.","url":"https://beitchabadmanila.github.io/masaot/","linkLabel":"לאתר","status":"live","updated":"2026-12-22","category":"אתרים","icon":"pin"},{"id":"youtube-channel","name":"ערוץ מי יודע","tagline":"סרטוני ידע קצרים בעברית, ביוטיוב ובטיקטוק. 54 סרטונים באוויר.","taglineShort":"סרטוני ידע קצרים בעברית. 54 סרטונים.","url":"https://www.youtube.com/@MiYodea","linkLabel":"לערוץ","status":"live","updated":"2026-12-14","category":"וידאו","icon":"play"},{"id":"long-video-tacoma","name":"הגשר שרקד — הסרטון הארוך","tagline":"הסרטון הארוך הראשון בערוץ, 6:23 על נפילת גשר טקומה.","taglineShort":"6:23 על נפילת גשר טקומה.","url":"https://www.youtube.com/@MiYodea","linkLabel":"לערוץ","status":"live","updated":"2026-11-28","category":"וידאו","icon":"film"},{"id":"heh-teves-video","name":"סרטון ה׳ טבת — דידן נצח","tagline":"סרטון אישי על חג הספרים, עם קריינות וכתוביות מסונכרנות.","taglineShort":"סרטון אישי על חג הספרים, עם קריינות.","url":null,"linkLabel":null,"status":"building","updated":"2026-12-14","category":"וידאו","icon":"flame"},{"id":"judaica-branding","name":"חנות תשמישי קדושה — מיתוג","tagline":"לוגו לחנות יודאיקה במנילה, הדפסה על שקיות וכרטיסי ביקור. ארבע הצעות מחכות לבחירה.","taglineShort":"לוגו ומיתוג לחנות יודאיקה במנילה.","url":null,"linkLabel":null,"status":"waiting","updated":"2026-11-29","category":"מיתוג והדפסה","icon":"star"},{"id":"drive-switzerland","name":"דרייב פרויקט שווייץ החדש","tagline":"הדרייב של פרויקט שווייץ החדש: הסרטון, החבילה וכל מה שייכנס לפרויקט.","taglineShort":"הסרטון, החבילה והחומרים של הפרויקט.","url":"https://drive.google.com/drive/folders/15b3qoadZeFISQYNX_bKmFv1CXy_FN6uR","linkLabel":"לדרייב","status":"live","updated":"2026-12-16","category":"דרייב","icon":"folder"},{"id":"drive-miyodea","name":"דרייב מי יודע","tagline":"ארכיון הסרטונים של הערוץ, כל סרטון בשם ובתאריך שלו.","taglineShort":"ארכיון הסרטונים של הערוץ, לפי תאריך ושם.","url":"https://drive.google.com/drive/folders/13qROwZMLYsbBU9AB015QquKqaRc406mk","linkLabel":"לדרייב","status":"live","updated":"2026-12-16","category":"דרייב","icon":"folder"}]}</script>
+<script>
+(function(){
+  var STATUS = {
+    live:     {label:"באוויר",    cls:"live"},
+    building: {label:"בבנייה",    cls:"building"},
+    waiting:  {label:"מחכה לך",   cls:"waiting"}
+  };
+  var MONTHS = ["ינואר","פברואר","מרץ","אפריל","מאי","יוני","יולי","אוגוסט","ספטמבר","אוקטובר","נובמבר","דצמבר"];
+  var S = 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"';
+  var ICONS = {
+    monitor: '<svg ' + S + '><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8.5 20h7M12 16v4"/></svg>',
+    book:    '<svg ' + S + '><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H11v17H6.5A2.5 2.5 0 0 0 4 22z"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H13v17h4.5A2.5 2.5 0 0 1 20 22z"/></svg>',
+    mountain:'<svg ' + S + '><path d="M2.5 19.5l6.2-11 4.1 7.2 2.9-4.2 5.8 8z"/><circle cx="17.2" cy="5.6" r="1.6"/></svg>',
+    headphones:'<svg ' + S + '><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="2.5" y="14" width="4.5" height="6.5" rx="2"/><rect x="17" y="14" width="4.5" height="6.5" rx="2"/></svg>',
+    pin:     '<svg ' + S + '><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>',
+    play:    '<svg ' + S + '><circle cx="12" cy="12" r="8.6"/><path d="M10.3 8.6l5.6 3.4-5.6 3.4z"/></svg>',
+    film:    '<svg ' + S + '><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7.6 5v14M16.4 5v14M3 9.6h4.6M3 14.4h4.6M16.4 9.6H21M16.4 14.4H21"/></svg>',
+    flame:   '<svg ' + S + '><path d="M12 2.8c3.2 3.4 4.6 6 4.6 8.6a4.6 4.6 0 0 1-9.2 0c0-1.5.5-2.9 1.5-4.3"/><path d="M8.6 21h6.8"/></svg>',
+    star:    '<svg ' + S + '><path d="M12 3.2l6.4 11H5.6z"/><path d="M12 20.8l-6.4-11h12.8z"/></svg>'
+  };
+
+  function fmtDate(s){
+    if(!s) return "";
+    var p = String(s).split("-");
+    if(p.length === 2) return MONTHS[(+p[1]) - 1] + " " + p[0];
+    if(p.length === 3) return (+p[2]) + "." + p[1] + "." + p[0];
+    return String(s);
+  }
+
+  function el(tag, cls, text){
+    var n = document.createElement(tag);
+    if(cls) n.className = cls;
+    if(text != null) n.textContent = text;
+    return n;
+  }
+
+  function card(p, i){
+    var c = el("article","card");
+    c.style.animationDelay = Math.min(i * 30, 240) + "ms";
+
+    var top = el("div","card-top");
+    var ico = el("span","ico");
+    ico.innerHTML = ICONS[p.icon] || ICONS.book;
+    top.appendChild(ico);
+    var st = STATUS[p.status] || STATUS.building;
+    var pill = el("span","pill " + st.cls);
+    pill.appendChild(el("i"));
+    pill.appendChild(document.createTextNode(st.label));
+    top.appendChild(pill);
+    c.appendChild(top);
+
+    c.appendChild(el("h3", null, p.name));
+    var tp = el("p");
+    tp.appendChild(el("span", "tag-short", p.taglineShort || p.tagline || ""));
+    tp.appendChild(el("span", "tag-full", p.tagline || ""));
+    c.appendChild(tp);
+
+    var foot = el("div","foot");
+    foot.appendChild(el("span","date", "עודכן " + fmtDate(p.updated)));
+    if(p.url){
+      var a = el("a","btn");
+      a.href = p.url;
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.appendChild(document.createTextNode(p.linkLabel || "לאתר"));
+      a.insertAdjacentHTML("beforeend", '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 5l-7 7 7 7"/></svg>');
+      foot.appendChild(a);
+    }
+    c.appendChild(foot);
+    return c;
+  }
+
+  function render(data){
+    var board = document.getElementById("board");
+    var stats = document.getElementById("stats");
+    board.innerHTML = "";
+    stats.innerHTML = "";
+
+    var projects = data.projects || [];
+    var counts = {live:0, building:0, waiting:0};
+    projects.forEach(function(p){ if(counts[p.status] != null) counts[p.status]++; });
+
+    [["live","באוויר"],["building","בבנייה"],["waiting","מחכה לך"]].forEach(function(s){
+      var chip = el("span","stat " + s[0]);
+      chip.appendChild(el("i"));
+      var b = el("b", null, String(counts[s[0]]));
+      chip.appendChild(b);
+      chip.appendChild(document.createTextNode(s[1]));
+      stats.appendChild(chip);
+    });
+
+    var cats = (data.meta && data.meta.categories) || [];
+    projects.forEach(function(p){ if(cats.indexOf(p.category) === -1) cats.push(p.category); });
+
+    var idx = 0;
+    cats.forEach(function(cat){
+      var list = projects.filter(function(p){ return p.category === cat; });
+      if(!list.length) return;
+      var section = el("section","cat");
+      var sec = el("div","sec");
+      sec.appendChild(el("h2", null, cat));
+      sec.appendChild(el("div","line"));
+      sec.appendChild(el("span","count", list.length + " פרויקטים"));
+      section.appendChild(sec);
+      var grid = el("div","grid");
+      list.forEach(function(p){ grid.appendChild(card(p, idx++)); });
+      section.appendChild(grid);
+      board.appendChild(section);
+    });
+
+    var upd = data.meta && data.meta.updated;
+    document.getElementById("updated-line").textContent = upd ? "עודכן לאחרונה: " + fmtDate(upd) : "";
+  }
+
+  var fallback = JSON.parse(document.getElementById("fallback-data").textContent);
+
+  fetch("projects.json?v=" + Date.now(), {cache:"no-store"})
+    .then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(data){
+      if(data && data.projects && JSON.stringify(data) !== JSON.stringify(fallback)) render(data);
+    })
+    .catch(function(){ /* the static copy in the HTML stays as-is */ });
+})();
+</script>
+</body>
+</html>
